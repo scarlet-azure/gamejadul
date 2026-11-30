@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Cyber Minesweeper Online Free — Logic Puzzle | PlayLite Arcade</title>
+  <meta name="description" content="Play Cyber Minesweeper free in your browser. Clear the 9x9 grid, flag hidden mines using logic clues, and beat your fastest completion time." />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <style>
+    .mine-controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .mode-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #475569;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+    .mine-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      background: #334155;
+      padding: 6px;
+      border-radius: 10px;
+      user-select: none;
+    }
+    .cell {
+      background: #1e293b;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.1s;
+    }
+    .cell:hover:not(.revealed) {
+      background: #475569;
+    }
+    .cell.revealed {
+      background: #0f172a;
+      cursor: default;
+    }
+    .cell.mine {
+      background: #f43f5e;
+      color: #fff;
+    }
+    .cell[data-num="1"] { color: #38bdf8; }
+    .cell[data-num="2"] { color: #10b981; }
+    .cell[data-num="3"] { color: #f43f5e; }
+    .cell[data-num="4"] { color: #a855f7; }
+    .cell[data-num="5"] { color: #f59e0b; }
+    .mine-status {
+      margin-top: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">&larr; All Games</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="ad-slot">Advertisement Space (728x90 Leaderboard)</div>
+
+    <section class="game-stage">
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Cyber Minesweeper</h1>
+
+      <div class="game-header" style="max-width: 360px;">
+        <div class="score-box">MINES<span id="mines-left">10</span></div>
+        <div class="score-box">TIME<span id="timer">0s</span></div>
+        <div class="score-box">BEST<span id="best-time">-</span></div>
+      </div>
+
+      <div class="mine-controls">
+        <button class="mode-btn active" id="mode-dig">Dig Mode</button>
+        <button class="mode-btn" id="mode-flag">Flag Mode</button>
+        <button class="btn-action" id="restart-btn">Reset</button>
+      </div>
+
+      <div class="mine-grid" id="mine-grid"></div>
+      <div class="mine-status" id="mine-status"></div>
+    </section>
+
+    <div class="ad-slot">Advertisement Space (Responsive Anchor)</div>
+
+    <article class="seo-content">
+      <h2>About Cyber Minesweeper</h2>
+      <p>Cyber Minesweeper is a sleek browser adaptation of the classic logic deduction puzzle. Set on a compact 9x9 grid concealing 10 hidden mines, your task is to uncover every safe sector without triggering an explosion. Built with first-click safety guaranteed, every round is solvable through pure numerical deduction.</p>
+
+      <h2>How to Play & Controls</h2>
+      <p>Each revealed tile displays a number indicating how many mines are hidden in the eight surrounding squares. Blank tiles automatically clear adjacent safe zones.</p>
+      <ul>
+        <li><strong>Desktop:</strong> Left-click a tile to dig and reveal its value. Right-click (or toggle <strong>Flag Mode</strong>) to mark suspected mine locations.</li>
+        <li><strong>Mobile & Tablet:</strong> Switch between <strong>Dig Mode</strong> and <strong>Flag Mode</strong> using the buttons above the board, then tap any tile to excavate or place a warning flag.</li>
+        <li><strong>Winning Condition:</strong> Reveal all 71 safe tiles to stop the clock and record your completion time.</li>
+      </ul>
+
+      <h2>Tips & Strategies for Faster Solves</h2>
+      <ul>
+        <li><strong>Start Near the Center:</strong> Opening tiles toward the middle of the 9x9 grid triggers larger chain reactions than clicking corners.</li>
+        <li><strong>Look for Corner 1s:</strong> When an uncovered "1" touches only a single unrevealed diagonal square, that square is guaranteed to contain a mine.</li>
+        <li><strong>Count Existing Flags:</strong> If a number already has its exact quota of adjacent flags placed, all remaining unflagged neighbors around it are completely safe to dig.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <p><strong>Can I lose on my very first click?</strong> No. Mines are generated dynamically after your opening move so your first tile and its immediate neighbors are always safe.</p>
+      <p><strong>Where is my fastest time saved?</strong> Your best completion time in seconds is stored automatically in your browser's local storage.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 PlayLite Arcade. |
+      <a href="../../index.html">Home</a> |
+      <a href="../../about.html">About</a> |
+      <a href="../../privacy.html">Privacy Policy</a> |
+      <a href="../../terms.html">Terms</a> |
+      <a href="../../contact.html">Contact</a>
+    </p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
