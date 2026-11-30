@@ -5,7 +5,7 @@ const GAMES_CATALOG = [
     category: 'puzzle',
     tag: 'Asah Otak • Logika',
     desc: 'Geser dan gabungkan kotak angka kembar hingga mencapai 2048.',
-    path: 'games/merge-2048/index.html',
+    path: 'games/merge-2048/',
     thumbText: '2048',
     thumbStyle: 'background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;',
     hasScore: true
@@ -16,7 +16,7 @@ const GAMES_CATALOG = [
     category: 'arcade',
     tag: 'Arcade • Refleks',
     desc: 'Tap layar atau tekan Spasi untuk melewati celah rintangan laser.',
-    path: 'games/flappy-dash/index.html',
+    path: 'games/flappy-dash/',
     thumbText: '✈',
     thumbStyle: 'background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff;',
     hasScore: true
@@ -27,7 +27,7 @@ const GAMES_CATALOG = [
     category: 'arcade',
     tag: 'Arcade • Klasik',
     desc: 'Pantulkan bola energi untuk menghancurkan seluruh dinding bata neon.',
-    path: 'games/brick-breaker/index.html',
+    path: 'games/brick-breaker/',
     thumbText: '▬',
     thumbStyle: 'background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff;',
     hasScore: true
@@ -38,7 +38,7 @@ const GAMES_CATALOG = [
     category: 'puzzle',
     tag: 'Asah Otak • Deduksi',
     desc: 'Gunakan petunjuk angka untuk menandai ranjau tersembunyi di kotak 9x9.',
-    path: 'games/minesweeper/index.html',
+    path: 'games/minesweeper/',
     thumbText: '💣',
     thumbStyle: 'background: linear-gradient(135deg, #475569, #1e293b); color: #f43f5e;',
     hasScore: false
@@ -49,7 +49,7 @@ const GAMES_CATALOG = [
     category: 'arcade',
     tag: 'Arcade • Ketepatan',
     desc: 'Jatuhkan balok neon dengan waktu yang presisi setinggi mungkin.',
-    path: 'games/tower-stack/index.html',
+    path: 'games/tower-stack/',
     thumbText: '🏗',
     thumbStyle: 'background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff;',
     hasScore: true
