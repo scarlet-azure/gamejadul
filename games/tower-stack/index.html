@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Play Tower Stack Online Free — One-Tap Timing Game | PlayLite Arcade</title>
+  <meta name="description" content="Play Tower Stack free in your browser. Tap or press Spacebar at the exact moment to align neon blocks and build the tallest skyscraper." />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <style>
+    canvas {
+      background: #0b1120;
+      border-radius: 12px;
+      border: 2px solid #334155;
+      max-width: 100%;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .game-controls-hint {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">&larr; All Games</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="ad-slot">Advertisement Space (728x90 Leaderboard)</div>
+
+    <section class="game-stage">
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Tower Stack</h1>
+
+      <div class="game-header" style="max-width: 360px;">
+        <div class="score-box">HEIGHT<span id="score">0</span></div>
+        <div class="score-box">BEST<span id="best">0</span></div>
+      </div>
+
+      <canvas id="stackCanvas" width="360" height="480"></canvas>
+      <p class="game-controls-hint">Tap Screen, Click, or Press Spacebar to Drop Block</p>
+    </section>
+
+    <div class="ad-slot">Advertisement Space (Responsive Anchor)</div>
+
+    <article class="seo-content">
+      <h2>About Tower Stack</h2>
+      <p>Tower Stack is an addictive one-tap reflex and precision timing game. Your objective is to stack oscillating neon slabs directly on top of one another to construct the highest possible tower. Every misaligned overhang is sliced off cleanly, shrinking your landing platform and raising the tension with each floor added.</p>
+
+      <h2>How to Play & Controls</h2>
+      <p>A glowing horizontal block glides back and forth above the top of your tower. Timing your drop determines how much width remains for the next level.</p>
+      <ul>
+        <li><strong>Desktop:</strong> Click anywhere on the game screen or press the <code>Spacebar</code> to lock the moving slab into place.</li>
+        <li><strong>Mobile & Tablet:</strong> Tap anywhere on the screen to drop the block immediately.</li>
+        <li><strong>Perfect Alignment Bonus:</strong> Dropping a block within a razor-thin tolerance of the slab below awards a "PERFECT!" snap, preserving 100% of your block width.</li>
+      </ul>
+
+      <h2>Tips & Strategies for Tall Towers</h2>
+      <ul>
+        <li><strong>Focus on the Leading Edge:</strong> Instead of watching the entire moving slab, lock your eyes onto one vertical edge of the stationary tower top and tap the instant the moving edge aligns with it.</li>
+        <li><strong>Build a Steady Rhythm:</strong> Early floors move at a consistent pace; counting a steady beat helps you chain multiple "Perfect" drops before speed increases.</li>
+        <li><strong>Stay Calm on Narrow Slabs:</strong> Even if your platform shrinks down to a sliver, a string of accurate drops will keep your run alive far longer than rushing.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <p><strong>Does the block speed increase as the tower grows?</strong> Yes, the horizontal glide speed gradually accelerates as your tower reaches higher floors.</p>
+      <p><strong>Are high scores saved between sessions?</strong> Yes, your tallest tower record is saved automatically in your browser's local storage.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 PlayLite Arcade. |
+      <a href="../../index.html">Home</a> |
+      <a href="../../about.html">About</a> |
+      <a href="../../privacy.html">Privacy Policy</a> |
+      <a href="../../terms.html">Terms</a> |
+      <a href="../../contact.html">Contact</a>
+    </p>
+  </footer>
+
+  <script src="../../assets/js/storage.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
