@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Play Cyber Minesweeper Online Free — Logic Puzzle | PlayLite Arcade</title>
-  <meta name="description" content="Play Cyber Minesweeper free in your browser. Clear the 9x9 grid, flag hidden mines using logic clues, and beat your fastest completion time." />
+  <title>Main Minesweeper Online Gratis — Game Asah Otak Klasik | GameJadul.id</title>
+  <meta name="description" content="Main Minesweeper klasik gratis di browser HP dan laptop. Gunakan petunjuk angka, tandai ranjau tersembunyi, dan selesaikan papan 9x9 secepat mungkin." />
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <style>
     .mine-controls {
@@ -76,68 +76,62 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
-      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">&larr; All Games</a>
+      <a href="../../index.html" class="logo">GameJadul<span>.id</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← Semua Game</a>
     </div>
   </nav>
 
   <main class="container">
-    <div class="ad-slot">Advertisement Space (728x90 Leaderboard)</div>
+    <div class="ad-slot">Ruang Iklan (728x90 Leaderboard)</div>
 
     <section class="game-stage">
-      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Cyber Minesweeper</h1>
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Minesweeper</h1>
 
       <div class="game-header" style="max-width: 360px;">
-        <div class="score-box">MINES<span id="mines-left">10</span></div>
-        <div class="score-box">TIME<span id="timer">0s</span></div>
-        <div class="score-box">BEST<span id="best-time">-</span></div>
+        <div class="score-box">RANJAU<span id="mines-left">10</span></div>
+        <div class="score-box">WAKTU<span id="timer">0s</span></div>
+        <div class="score-box">TERCEPAT<span id="best-time">-</span></div>
       </div>
 
       <div class="mine-controls">
-        <button class="mode-btn active" id="mode-dig">Dig Mode</button>
-        <button class="mode-btn" id="mode-flag">Flag Mode</button>
-        <button class="btn-action" id="restart-btn">Reset</button>
+        <button class="mode-btn active" id="mode-dig">Mode Gali</button>
+        <button class="mode-btn" id="mode-flag">Mode Bendera</button>
+        <button class="btn-action" id="restart-btn">Ulang</button>
       </div>
 
       <div class="mine-grid" id="mine-grid"></div>
       <div class="mine-status" id="mine-status"></div>
     </section>
 
-    <div class="ad-slot">Advertisement Space (Responsive Anchor)</div>
+    <div class="ad-slot">Ruang Iklan (Responsive Anchor)</div>
 
     <article class="seo-content">
-      <h2>About Cyber Minesweeper</h2>
-      <p>Cyber Minesweeper is a sleek browser adaptation of the classic logic deduction puzzle. Set on a compact 9x9 grid concealing 10 hidden mines, your task is to uncover every safe sector without triggering an explosion. Built with first-click safety guaranteed, every round is solvable through pure numerical deduction.</p>
+      <h2>Tentang Game Minesweeper</h2>
+      <p>Minesweeper adalah permainan deduksi logika legendaris di atas papan kotak 9x9 yang menyembunyikan 10 ranjau. Tujuan Anda adalah membuka seluruh 71 kotak aman tanpa memicu ledakan ranjau. Klik pertama Anda dijamin selalu aman.</p>
 
-      <h2>How to Play & Controls</h2>
-      <p>Each revealed tile displays a number indicating how many mines are hidden in the eight surrounding squares. Blank tiles automatically clear adjacent safe zones.</p>
+      <h2>Cara Bermain & Kontrol</h2>
       <ul>
-        <li><strong>Desktop:</strong> Left-click a tile to dig and reveal its value. Right-click (or toggle <strong>Flag Mode</strong>) to mark suspected mine locations.</li>
-        <li><strong>Mobile & Tablet:</strong> Switch between <strong>Dig Mode</strong> and <strong>Flag Mode</strong> using the buttons above the board, then tap any tile to excavate or place a warning flag.</li>
-        <li><strong>Winning Condition:</strong> Reveal all 71 safe tiles to stop the clock and record your completion time.</li>
+        <li><strong>Komputer / Laptop:</strong> Klik kiri untuk menggali kotak aman. Klik kanan (atau aktifkan tombol <strong>Mode Bendera</strong>) untuk menandai lokasi yang dicurigai berisi ranjau.</li>
+        <li><strong>HP / Layar Sentuh:</strong> Gunakan tombol <strong>Mode Gali</strong> untuk membuka kotak dan pindah ke <strong>Mode Bendera</strong> untuk menancapkan bendera peringatan.</li>
+        <li><strong>Membaca Angka:</strong> Angka yang muncul pada kotak menunjukkan jumlah ranjau yang bersembunyi di 8 kotak sekelilingnya.</li>
       </ul>
 
-      <h2>Tips & Strategies for Faster Solves</h2>
+      <h2>Tips Menyelesaikan Papan Lebih Cepat</h2>
       <ul>
-        <li><strong>Start Near the Center:</strong> Opening tiles toward the middle of the 9x9 grid triggers larger chain reactions than clicking corners.</li>
-        <li><strong>Look for Corner 1s:</strong> When an uncovered "1" touches only a single unrevealed diagonal square, that square is guaranteed to contain a mine.</li>
-        <li><strong>Count Existing Flags:</strong> If a number already has its exact quota of adjacent flags placed, all remaining unflagged neighbors around it are completely safe to dig.</li>
+        <li><strong>Mulai dari Bagian Tengah:</strong> Membuka kotak di area tengah papan berpeluang memicu pembukaan area kosong yang jauh lebih luas dibandingkan klik di sudut.</li>
+        <li><strong>Perhatikan Pola Sudut Angka 1:</strong> Jika angka "1" hanya bersentuhan dengan satu kotak tertutup di sudutnya, dipastikan kotak tersebut berisi ranjau.</li>
       </ul>
-
-      <h2>Frequently Asked Questions</h2>
-      <p><strong>Can I lose on my very first click?</strong> No. Mines are generated dynamically after your opening move so your first tile and its immediate neighbors are always safe.</p>
-      <p><strong>Where is my fastest time saved?</strong> Your best completion time in seconds is stored automatically in your browser's local storage.</p>
     </article>
   </main>
 
   <footer>
     <p>
-      &copy; 2026 PlayLite Arcade. |
-      <a href="../../index.html">Home</a> |
-      <a href="../../about.html">About</a> |
-      <a href="../../privacy.html">Privacy Policy</a> |
-      <a href="../../terms.html">Terms</a> |
-      <a href="../../contact.html">Contact</a>
+      © 2026 GameJadul.id. |
+      <a href="../../index.html">Beranda</a> |
+      <a href="../../about.html">Tentang Kami</a> |
+      <a href="../../privacy.html">Kebijakan Privasi</a> |
+      <a href="../../terms.html">Ketentuan Layanan</a> |
+      <a href="../../contact.html">Kontak</a>
     </p>
   </footer>
 
