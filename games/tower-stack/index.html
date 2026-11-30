@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Play Tower Stack Online Free — One-Tap Timing Game | PlayLite Arcade</title>
-  <meta name="description" content="Play Tower Stack free in your browser. Tap or press Spacebar at the exact moment to align neon blocks and build the tallest skyscraper." />
+  <title>Main Susun Menara Online Gratis — Game Ketepatan Waktu | GameJadul.id</title>
+  <meta name="description" content="Main Susun Menara (Tower Stack) gratis di browser. Tap layar atau tekan Spasi pada momen yang tepat untuk menumpuk balok neon setinggi mungkin." />
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <style>
     canvas {
@@ -26,65 +26,63 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
-      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">&larr; All Games</a>
+      <a href="../../index.html" class="logo">GameJadul<span>.id</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← Semua Game</a>
     </div>
   </nav>
 
   <main class="container">
-    <div class="ad-slot">Advertisement Space (728x90 Leaderboard)</div>
+    <div class="ad-slot">Ruang Iklan (728x90 Leaderboard)</div>
 
     <section class="game-stage">
-      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Tower Stack</h1>
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Susun Menara</h1>
 
       <div class="game-header" style="max-width: 360px;">
-        <div class="score-box">HEIGHT<span id="score">0</span></div>
-        <div class="score-box">BEST<span id="best">0</span></div>
+        <div style="display: flex; gap: 0.5rem;">
+          <div class="score-box">TINGGI<span id="score">0</span></div>
+          <div class="score-box">REKOR<span id="best">0</span></div>
+        </div>
+        <button class="btn-action" style="background: #10b981;" onclick="ArcadeShare.shareScore('Susun Menara', document.getElementById('best').textContent, 'lantai')">Share</button>
       </div>
 
       <canvas id="stackCanvas" width="360" height="480"></canvas>
-      <p class="game-controls-hint">Tap Screen, Click, or Press Spacebar to Drop Block</p>
+      <p class="game-controls-hint">Tap Layar, Klik Mouse, atau Tekan Spasi untuk Menjatuhkan Balok</p>
     </section>
 
-    <div class="ad-slot">Advertisement Space (Responsive Anchor)</div>
+    <div class="ad-slot">Ruang Iklan (Responsive Anchor)</div>
 
     <article class="seo-content">
-      <h2>About Tower Stack</h2>
-      <p>Tower Stack is an addictive one-tap reflex and precision timing game. Your objective is to stack oscillating neon slabs directly on top of one another to construct the highest possible tower. Every misaligned overhang is sliced off cleanly, shrinking your landing platform and raising the tension with each floor added.</p>
+      <h2>Tentang Game Susun Menara</h2>
+      <p>Susun Menara adalah permainan ketepatan waktu (<em>precision timing</em>) satu sentuhan yang menantang Anda membangun menara balok neon setinggi mungkin. Bagian balok yang meleset dari tumpukan di bawahnya akan terpotong otomatis, membuat landasan semakin sempit seiring bertambahnya ketinggian.</p>
 
-      <h2>How to Play & Controls</h2>
-      <p>A glowing horizontal block glides back and forth above the top of your tower. Timing your drop determines how much width remains for the next level.</p>
+      <h2>Cara Bermain & Kontrol</h2>
       <ul>
-        <li><strong>Desktop:</strong> Click anywhere on the game screen or press the <code>Spacebar</code> to lock the moving slab into place.</li>
-        <li><strong>Mobile & Tablet:</strong> Tap anywhere on the screen to drop the block immediately.</li>
-        <li><strong>Perfect Alignment Bonus:</strong> Dropping a block within a razor-thin tolerance of the slab below awards a "PERFECT!" snap, preserving 100% of your block width.</li>
+        <li><strong>Komputer / Laptop:</strong> Klik di dalam area permainan atau tekan tombol <code>Spasi</code> tepat saat balok sejajar dengan tumpukan di bawahnya.</li>
+        <li><strong>HP / Layar Sentuh:</strong> Ketuk (<em>tap</em>) layar di mana saja untuk menjatuhkan balok.</li>
+        <li><strong>Bonus Presisi (PERFECT!):</strong> Jika balok dijatuhkan sangat sejajar, ukuran lebar balok dipertahankan 100% tanpa terpotong.</li>
       </ul>
 
-      <h2>Tips & Strategies for Tall Towers</h2>
+      <h2>Tips Membangun Menara Tertinggi</h2>
       <ul>
-        <li><strong>Focus on the Leading Edge:</strong> Instead of watching the entire moving slab, lock your eyes onto one vertical edge of the stationary tower top and tap the instant the moving edge aligns with it.</li>
-        <li><strong>Build a Steady Rhythm:</strong> Early floors move at a consistent pace; counting a steady beat helps you chain multiple "Perfect" drops before speed increases.</li>
-        <li><strong>Stay Calm on Narrow Slabs:</strong> Even if your platform shrinks down to a sliver, a string of accurate drops will keep your run alive far longer than rushing.</li>
+        <li><strong>Fokus pada Satu Sisi Tepi:</strong> Arahkan pandangan pada salah satu sisi vertikal balok paling atas, lalu tekan tepat ketika tepi balok bergerak sejajar dengannya.</li>
+        <li><strong>Jaga Ritme Ketukan:</strong> Pada lantai-lantai awal, kecepatan balok cukup stabil sehingga Anda bisa mengandalkan hitungan ketukan yang konsisten untuk mencetak banyak <em>Perfect</em>.</li>
       </ul>
-
-      <h2>Frequently Asked Questions</h2>
-      <p><strong>Does the block speed increase as the tower grows?</strong> Yes, the horizontal glide speed gradually accelerates as your tower reaches higher floors.</p>
-      <p><strong>Are high scores saved between sessions?</strong> Yes, your tallest tower record is saved automatically in your browser's local storage.</p>
     </article>
   </main>
 
   <footer>
     <p>
-      &copy; 2026 PlayLite Arcade. |
-      <a href="../../index.html">Home</a> |
-      <a href="../../about.html">About</a> |
-      <a href="../../privacy.html">Privacy Policy</a> |
-      <a href="../../terms.html">Terms</a> |
-      <a href="../../contact.html">Contact</a>
+      © 2026 GameJadul.id. |
+      <a href="../../index.html">Beranda</a> |
+      <a href="../../about.html">Tentang Kami</a> |
+      <a href="../../privacy.html">Kebijakan Privasi</a> |
+      <a href="../../terms.html">Ketentuan Layanan</a> |
+      <a href="../../contact.html">Kontak</a>
     </p>
   </footer>
 
   <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/share.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
