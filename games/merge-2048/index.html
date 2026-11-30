@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Play 2048 Classic Online — Free Puzzle Game | PlayLite Arcade</title>
-  <meta name="description" content="Play 2048 online for free. Swipe or use arrow keys to combine numbers and reach the 2048 tile." />
+  <title>Main 2048 Klasik Online Gratis — Game Asah Otak | GameJadul.id</title>
+  <meta name="description" content="Main game 2048 online gratis tanpa download. Geser layar atau gunakan tombol panah untuk menggabungkan angka hingga mencapai kotak 2048." />
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <style>
     .board-wrapper {
@@ -64,50 +64,71 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
-      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← All Games</a>
+      <a href="../../index.html" class="logo">GameJadul<span>.id</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← Semua Game</a>
     </div>
   </nav>
 
   <main class="container">
-    <div class="ad-slot">Advertisement Space (Top Leaderboard)</div>
+    <div class="ad-slot">Ruang Iklan (728x90 Leaderboard)</div>
 
     <section class="game-stage">
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">2048 Klasik</h1>
+
       <div class="game-header">
         <div style="display: flex; gap: 0.5rem;">
-          <div class="score-box">SCORE<span id="score">0</span></div>
-          <div class="score-box">BEST<span id="best">0</span></div>
+          <div class="score-box">SKOR<span id="score">0</span></div>
+          <div class="score-box">REKOR<span id="best">0</span></div>
         </div>
-        <button class="btn-action" id="restart-btn">New Game</button>
+        <div style="display: flex; gap: 0.4rem;">
+          <button class="btn-action" style="background: #10b981;" onclick="ArcadeShare.shareScore('2048 Klasik', document.getElementById('best').textContent)">Share</button>
+          <button class="btn-action" id="restart-btn">Baru</button>
+        </div>
       </div>
 
       <div class="board-wrapper" id="board-area">
         <div class="grid-2048" id="grid"></div>
         <div class="overlay-msg" id="game-over">
-          <h2 id="status-text">Game Over!</h2>
-          <button class="btn-action" onclick="initGame()">Try Again</button>
+          <h2 id="status-text">Permainan Selesai!</h2>
+          <button class="btn-action" onclick="initGame()">Main Lagi</button>
         </div>
       </div>
     </section>
 
-    <div class="ad-slot">Advertisement Space (Bottom Anchor)</div>
+    <div class="ad-slot">Ruang Iklan (Responsive Anchor)</div>
 
     <article class="seo-content">
-      <h2>How to Play 2048</h2>
-      <p>2048 is a single-player sliding block puzzle game. Use your <strong>Arrow Keys (Desktop)</strong> or <strong>Swipe (Mobile)</strong> to move all tiles in one direction.</p>
+      <h2>Tentang Game 2048 Klasik</h2>
+      <p>2048 Klasik adalah permainan teka-teki logika dan matematika ringan yang dimainkan di atas papan berukuran 4x4. Tugas Anda adalah menggabungkan ubin bernomor sama hingga membentuk angka 2048 atau lebih tinggi lagi sebelum seluruh kotak penuh.</p>
+
+      <h2>Cara Bermain & Kontrol</h2>
       <ul>
-        <li>When two tiles with the same number touch, they merge into one with double the value.</li>
-        <li>After every move, a new tile (2 or 4) appears in an empty spot.</li>
-        <li>Keep your highest value tile locked in one corner to maximize space and reach 2048!</li>
+        <li><strong>Komputer / Laptop:</strong> Gunakan tombol <code>Panah Atas, Bawah, Kiri, Kanan</code> pada keyboard untuk menggeser seluruh kotak ke satu arah.</li>
+        <li><strong>HP / Layar Sentuh:</strong> Usap (<em>swipe</em>) jari Anda ke atas, bawah, kiri, atau kanan di area papan permainan.</li>
+        <li><strong>Aturan Penggabungan:</strong> Dua kotak dengan angka identik yang saling bertabrakan akan melebur menjadi satu kotak dengan nilai dua kali lipat.</li>
+      </ul>
+
+      <h2>Tips Mencapai Skor Tinggi</h2>
+      <ul>
+        <li><strong>Kunci Angka Terbesar di Sudut:</strong> Usahakan kotak dengan nilai tertinggi selalu berada di salah satu pojok papan dan jangan sering digeser keluar dari sudut tersebut.</li>
+        <li><strong>Susun Berurutan:</strong> Buat barisan angka yang menurun secara berurutan di sepanjang satu sisi tepi papan agar mudah digabungkan secara berantai.</li>
       </ul>
     </article>
   </main>
 
   <footer>
-    <p>© 2026 PlayLite Arcade. | <a href="../../index.html">Home</a> | <a href="../../privacy.html">Privacy Policy</a></p>
+    <p>
+      © 2026 GameJadul.id. |
+      <a href="../../index.html">Beranda</a> |
+      <a href="../../about.html">Tentang Kami</a> |
+      <a href="../../privacy.html">Kebijakan Privasi</a> |
+      <a href="../../terms.html">Ketentuan Layanan</a> |
+      <a href="../../contact.html">Kontak</a>
+    </p>
   </footer>
 
   <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/share.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
