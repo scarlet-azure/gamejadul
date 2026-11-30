@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Play 2048 Classic Online — Free Puzzle Game | PlayLite Arcade</title>
+  <meta name="description" content="Play 2048 online for free. Swipe or use arrow keys to combine numbers and reach the 2048 tile." />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <style>
+    .board-wrapper {
+      position: relative;
+      background: #334155;
+      padding: 10px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      touch-action: none;
+    }
+    .grid-2048 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+    }
+    .tile {
+      background: #1e293b;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #f8fafc;
+      transition: background-color 0.12s ease;
+    }
+    .tile[data-val="2"]    { background: #e2e8f0; color: #0f172a; }
+    .tile[data-val="4"]    { background: #cbd5e1; color: #0f172a; }
+    .tile[data-val="8"]    { background: #fb923c; color: #fff; }
+    .tile[data-val="16"]   { background: #f97316; color: #fff; }
+    .tile[data-val="32"]   { background: #ef4444; color: #fff; }
+    .tile[data-val="64"]   { background: #dc2626; color: #fff; }
+    .tile[data-val="128"]  { background: #facc15; color: #0f172a; font-size: 1.4rem; }
+    .tile[data-val="256"]  { background: #eab308; color: #0f172a; font-size: 1.4rem; }
+    .tile[data-val="512"]  { background: #38bdf8; color: #0f172a; font-size: 1.4rem; }
+    .tile[data-val="1024"] { background: #0284c7; color: #fff; font-size: 1.15rem; }
+    .tile[data-val="2048"] { background: #10b981; color: #fff; font-size: 1.15rem; }
+    .overlay-msg {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .overlay-msg.active { display: flex; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← All Games</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="ad-slot">Advertisement Space (Top Leaderboard)</div>
+
+    <section class="game-stage">
+      <div class="game-header">
+        <div style="display: flex; gap: 0.5rem;">
+          <div class="score-box">SCORE<span id="score">0</span></div>
+          <div class="score-box">BEST<span id="best">0</span></div>
+        </div>
+        <button class="btn-action" id="restart-btn">New Game</button>
+      </div>
+
+      <div class="board-wrapper" id="board-area">
+        <div class="grid-2048" id="grid"></div>
+        <div class="overlay-msg" id="game-over">
+          <h2 id="status-text">Game Over!</h2>
+          <button class="btn-action" onclick="initGame()">Try Again</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot">Advertisement Space (Bottom Anchor)</div>
+
+    <article class="seo-content">
+      <h2>How to Play 2048</h2>
+      <p>2048 is a single-player sliding block puzzle game. Use your <strong>Arrow Keys (Desktop)</strong> or <strong>Swipe (Mobile)</strong> to move all tiles in one direction.</p>
+      <ul>
+        <li>When two tiles with the same number touch, they merge into one with double the value.</li>
+        <li>After every move, a new tile (2 or 4) appears in an empty spot.</li>
+        <li>Keep your highest value tile locked in one corner to maximize space and reach 2048!</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2026 PlayLite Arcade. | <a href="../../index.html">Home</a> | <a href="../../privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="../../assets/js/storage.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
