@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameJadul.id — Main Mini-Games Klasik Gratis Tanpa Download</title>
+  <meta name="description" content="Kumpulan mini-games jadul dan arcade klasik gratis seperti 2048, Game Ular (Snake), Brick Breaker, dan Minesweeper. Langsung main di browser HP & laptop tanpa instal aplikasi." />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">GameJadul<span>.id</span></a>
+      <span style="font-size: 0.85rem; color: var(--text-muted);">Langsung Main Tanpa Instal</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Nostalgia Game Jadul, Langsung Main!</h1>
+      <p>Kumpulan game arcade & asah otak ringan. Gratis, cepat, dan tanpa perlu download.</p>
+    </section>
+
+    <!-- Slot Iklan Atas -->
+    <div class="ad-slot">Ruang Iklan (728x90 Leaderboard)</div>
+
+    <!-- Filter Kategori & Pencarian -->
+    <div class="filter-toolbar">
+      <div class="filter-buttons" id="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Semua Game (7)</button>
+        <button class="filter-btn" data-filter="arcade">Arcade (4)</button>
+        <button class="filter-btn" data-filter="puzzle">Asah Otak (3)</button>
+      </div>
+      <input
+        type="text"
+        id="game-search"
+        class="search-input"
+        placeholder="Cari judul game..."
+        aria-label="Cari judul game"
+      />
+    </div>
+
+    <!-- Katalog Game -->
+    <section class="game-grid" id="game-grid">
+      <!-- 1. 2048 Klasik -->
+      <article class="game-card" data-category="puzzle">
+        <div class="game-thumb thumb-2048">2048</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Asah Otak • Logika</span>
+            <h3>2048 Klasik</h3>
+            <p>Geser dan gabungkan kotak angka kembar hingga mencapai 2048. Rekor: <strong id="hs-2048">0</strong></p>
+          </div>
+          <a href="games/merge-2048/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 2. Flappy Dash -->
+      <article class="game-card" data-category="arcade">
+        <div class="game-thumb thumb-flappy">✈</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Arcade • Refleks</span>
+            <h3>Flappy Dash</h3>
+            <p>Tap layar atau tekan Spasi untuk melewati celah rintangan laser. Rekor: <strong id="hs-flappy">0</strong></p>
+          </div>
+          <a href="games/flappy-dash/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 3. Neon Brick Breaker -->
+      <article class="game-card" data-category="arcade">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff;">▮</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Arcade • Klasik</span>
+            <h3>Brick Breaker</h3>
+            <p>Pantulkan bola energi untuk menghancurkan seluruh dinding bata neon. Rekor: <strong id="hs-brick">0</strong></p>
+          </div>
+          <a href="games/brick-breaker/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 4. Game Ular Neon -->
+      <article class="game-card" data-category="arcade">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;">🐍</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Arcade • Retro</span>
+            <h3>Game Ular Neon</h3>
+            <p>Kumpulkan bola energi dan panjangkan ular tanpa menabrak dinding. Rekor: <strong id="hs-snake">0</strong></p>
+          </div>
+          <a href="games/neon-snake/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 5. Tebak Kartu (Memory Flip) -->
+      <article class="game-card" data-category="puzzle">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff;">🧠</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Asah Otak • Memori</span>
+            <h3>Tebak Kartu</h3>
+            <p>Uji daya ingatmu dengan mencocokkan 8 pasang ikon dalam langkah paling sedikit.</p>
+          </div>
+          <a href="games/memory-flip/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 6. Minesweeper Klasik -->
+      <article class="game-card" data-category="puzzle">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #475569, #1e293b); color: #f43f5e;">💣</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Asah Otak • Deduksi</span>
+            <h3>Minesweeper</h3>
+            <p>Gunakan petunjuk angka untuk menandai ranjau tersembunyi di kotak 9x9.</p>
+          </div>
+          <a href="games/minesweeper/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 7. Susun Menara (Tower Stack) -->
+      <article class="game-card" data-category="arcade">
+        <div class="game-thumb" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #fff;">🏗</div>
+        <div class="game-info">
+          <div>
+            <span class="game-tag">Arcade • Ketepatan</span>
+            <h3>Susun Menara</h3>
+            <p>Jatuhkan balok neon dengan waktu yang presisi setinggi mungkin. Rekor: <strong id="hs-stack">0</strong></p>
+          </div>
+          <a href="games/tower-stack/index.html" class="play-btn">Main Sekarang</a>
+        </div>
+      </article>
+
+      <div class="no-results" id="no-results">
+        Game tidak ditemukan. Coba pilih kategori lain atau gunakan kata kunci berbeda.
+      </div>
+    </section>
+
+    <!-- Slot Iklan Bawah -->
+    <div class="ad-slot">Ruang Iklan (Responsive Banner)</div>
+  </main>
+
+  <footer>
+    <p>
+      © 2026 GameJadul.id. Hak Cipta Dilindungi. |
+      <a href="index.html">Beranda</a> |
+      <a href="about.html">Tentang Kami</a> |
+      <a href="privacy.html">Kebijakan Privasi</a> |
+      <a href="terms.html">Ketentuan Layanan</a> |
+      <a href="contact.html">Kontak</a>
+    </p>
+  </footer>
+
+  <script src="assets/js/storage.js"></script>
+  <script>
+    document.getElementById('hs-2048').textContent = ArcadeStorage.getHighScore('2048');
+    document.getElementById('hs-flappy').textContent = ArcadeStorage.getHighScore('flappy');
+    document.getElementById('hs-brick').textContent = ArcadeStorage.getHighScore('brick');
+    document.getElementById('hs-snake').textContent = ArcadeStorage.getHighScore('snake');
+    document.getElementById('hs-stack').textContent = ArcadeStorage.getHighScore('stack');
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const gameCards = document.querySelectorAll('.game-card');
+    const searchInput = document.getElementById('game-search');
+    const noResults = document.getElementById('no-results');
+
+    let activeCategory = 'all';
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      gameCards.forEach(card => {
+        const category = card.dataset.category;
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const desc = card.querySelector('p').textContent.toLowerCase();
+
+        const matchesCategory = activeCategory === 'all' || category === activeCategory;
+        const matchesSearch = title.includes(query) || desc.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
