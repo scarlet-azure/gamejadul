@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Play Flappy Dash Online — Free Arcade Game | PlayLite Arcade</title>
-  <meta name="description" content="Play Flappy Dash free in your browser. Tap or press Spacebar to fly through neon gates and beat your high score." />
+  <title>Main Flappy Dash Online Gratis — Game Arcade Refleks | GameJadul.id</title>
+  <meta name="description" content="Main Flappy Dash gratis langsung di browser HP dan laptop. Tap layar atau tekan Spasi untuk melewati celah rintangan dan cetak rekor tertinggi." />
   <link rel="stylesheet" href="../../assets/css/main.css" />
   <style>
     canvas {
@@ -20,41 +20,62 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
-      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← All Games</a>
+      <a href="../../index.html" class="logo">GameJadul<span>.id</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">← Semua Game</a>
     </div>
   </nav>
 
   <main class="container">
-    <div class="ad-slot">Advertisement Space (Top Leaderboard)</div>
+    <div class="ad-slot">Ruang Iklan (728x90 Leaderboard)</div>
 
     <section class="game-stage">
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Flappy Dash</h1>
+
       <div class="game-header" style="max-width: 360px;">
-        <div class="score-box">SCORE<span id="score">0</span></div>
-        <div class="score-box">BEST<span id="best">0</span></div>
+        <div style="display: flex; gap: 0.5rem;">
+          <div class="score-box">SKOR<span id="score">0</span></div>
+          <div class="score-box">REKOR<span id="best">0</span></div>
+        </div>
+        <button class="btn-action" style="background: #10b981;" onclick="ArcadeShare.shareScore('Flappy Dash', document.getElementById('best').textContent)">Share</button>
       </div>
 
       <canvas id="gameCanvas" width="360" height="500"></canvas>
     </section>
 
-    <div class="ad-slot">Advertisement Space (Bottom Anchor)</div>
+    <div class="ad-slot">Ruang Iklan (Responsive Anchor)</div>
 
     <article class="seo-content">
-      <h2>How to Play Flappy Dash</h2>
-      <p>Flappy Dash is a fast-paced arcade reflex game. Guide your neon pod safely through the laser barriers without crashing.</p>
+      <h2>Tentang Game Flappy Dash</h2>
+      <p>Flappy Dash adalah permainan arcade bergaya retro yang menguji ketepatan refleks dan ritme tangan Anda. Kendalikan kapsul neon melintasi celah penghalang laser tanpa menyentuh tiang atas maupun bawah.</p>
+
+      <h2>Cara Bermain & Kontrol</h2>
       <ul>
-        <li><strong>Desktop:</strong> Press <code>Spacebar</code>, <code>Up Arrow</code>, or click inside the game screen to boost upward.</li>
-        <li><strong>Mobile:</strong> Tap anywhere on the game screen to keep flying.</li>
-        <li>Each gate passed awards 1 point. Try to maintain a steady rhythm near the center of the gap!</li>
+        <li><strong>Komputer / Laptop:</strong> Tekan tombol <code>Spasi</code>, <code>Panah Atas</code>, atau klik mouse di dalam layar permainan untuk melompat ke atas.</li>
+        <li><strong>HP / Layar Sentuh:</strong> Ketuk (<em>tap</em>) layar secara ritmis untuk menjaga ketinggian terbang.</li>
+        <li><strong>Sistem Poin:</strong> Setiap celah rintangan yang berhasil dilewati memberikan 1 poin.</li>
+      </ul>
+
+      <h2>Tips Mencetak Rekor Tinggi</h2>
+      <ul>
+        <li><strong>Ketuk Secara Teratur:</strong> Hindari menekan terlalu cepat berturut-turut; jaga ritme ketukan pendek agar ketinggian tetap stabil di tengah layar.</li>
+        <li><strong>Fokus pada Celah Berikutnya:</strong> Segera arahkan pandangan ke bukaan rintangan berikutnya begitu Anda melewati satu penghalang.</li>
       </ul>
     </article>
   </main>
 
   <footer>
-    <p>© 2026 PlayLite Arcade. | <a href="../../index.html">Home</a> | <a href="../../privacy.html">Privacy Policy</a></p>
+    <p>
+      © 2026 GameJadul.id. |
+      <a href="../../index.html">Beranda</a> |
+      <a href="../../about.html">Tentang Kami</a> |
+      <a href="../../privacy.html">Kebijakan Privasi</a> |
+      <a href="../../terms.html">Ketentuan Layanan</a> |
+      <a href="../../contact.html">Kontak</a>
+    </p>
   </footer>
 
   <script src="../../assets/js/storage.js"></script>
+  <script src="../../assets/js/share.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
