@@ -1,116 +1,210 @@
-const gridEl = document.getElementById('grid');
+const gridBgEl = document.getElementById('grid-bg');
+const tileLayerEl = document.getElementById('tile-layer');
 const scoreEl = document.getElementById('score');
 const bestEl = document.getElementById('best');
 const gameOverEl = document.getElementById('game-over');
 const statusTextEl = document.getElementById('status-text');
 
-let board = [];
+let tiles = [];
+let nextId = 1;
 let score = 0;
+let isAnimating = false;
 let best = ArcadeStorage.getHighScore('2048');
 bestEl.textContent = best;
 
-function initGame() {
-  board = Array.from({ length: 4 }, () => Array(4).fill(0));
-  score = 0;
-  scoreEl.textContent = score;
-  gameOverEl.classList.remove('active');
-  addRandomTile();
-  addRandomTile();
-  render();
+// Buat 16 kotak latar belakang statis
+gridBgEl.innerHTML = Array(16).fill('<div class="bg-cell"></div>').join('');
+
+function getTileTransform(r, c) {
+  // Jarak perpindahan = (100% lebar ubin + 10px gap)
+  return `translate(calc(${c * 100}% + ${c * 10}px), calc(${r * 100}% + ${r * 10}px))`;
 }
 
-function addRandomTile() {
+function initGame() {
+  tiles = [];
+  nextId = 1;
+  score = 0;
+  isAnimating = false;
+  scoreEl.textContent = 0;
+  gameOverEl.classList.remove('active');
+  tileLayerEl.innerHTML = '';
+  spawnTile();
+  spawnTile();
+  renderTiles();
+}
+
+function spawnTile() {
+  const occupied = new Set(tiles.map(t => `${t.r},${t.c}`));
   const empty = [];
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
-      if (board[r][c] === 0) empty.push({ r, c });
+      if (!occupied.has(`${r},${c}`)) empty.push({ r, c });
     }
   }
   if (empty.length > 0) {
-    const { r, c } = empty[Math.floor(Math.random() * empty.length)];
-    board[r][c] = Math.random() < 0.9 ? 2 : 4;
+    const pos = empty[Math.floor(Math.random() * empty.length)];
+    tiles.push({
+      id: nextId++,
+      r: pos.r,
+      c: pos.c,
+      val: Math.random() < 0.9 ? 2 : 4,
+      isNew: true,
+      isMerged: false
+    });
   }
 }
 
-function render() {
-  gridEl.innerHTML = '';
-  for (let r = 0; r < 4; r++) {
-    for (let c = 0; c < 4; c++) {
-      const val = board[r][c];
-      const tile = document.createElement('div');
-      tile.className = 'tile';
-      if (val > 0) {
-        tile.textContent = val;
-        tile.setAttribute('data-val', val);
-      }
-      gridEl.appendChild(tile);
-    }
-  }
-}
+function renderTiles() {
+  const activeIds = new Set(tiles.map(t => String(t.id)));
 
-function slideRow(row) {
-  let arr = row.filter(val => val !== 0);
-  for (let i = 0; i < arr.length - 1; i++) {
-    if (arr[i] === arr[i + 1]) {
-      arr[i] *= 2;
-      score += arr[i];
-      arr[i + 1] = 0;
+  // Hapus elemen DOM ubin yang sudah tergabung di langkah sebelumnya
+  Array.from(tileLayerEl.children).forEach(el => {
+    if (!activeIds.has(el.dataset.id)) el.remove();
+  });
+
+  tiles.forEach(tile => {
+    let el = tileLayerEl.querySelector(`.tile[data-id="${tile.id}"]`);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'tile';
+      el.dataset.id = tile.id;
+      el.innerHTML = `<div class="tile-inner"></div>`;
+      tileLayerEl.appendChild(el);
     }
-  }
-  arr = arr.filter(val => val !== 0);
-  while (arr.length < 4) arr.push(0);
-  return arr;
+
+    el.dataset.val = tile.val;
+    el.querySelector('.tile-inner').textContent = tile.val;
+    el.style.transform = getTileTransform(tile.r, tile.c);
+
+    el.classList.remove('tile-new', 'tile-merged');
+    if (tile.isNew) {
+      void el.offsetWidth; // Trigger reflow agar animasi jalan
+      el.classList.add('tile-new');
+      tile.isNew = false;
+    } else if (tile.isMerged) {
+      void el.offsetWidth;
+      el.classList.add('tile-merged');
+      tile.isMerged = false;
+    }
+  });
 }
 
 function move(dir) {
-  if (gameOverEl.classList.contains('active')) return;
-  const prev = JSON.stringify(board);
+  if (isAnimating || gameOverEl.classList.contains('active')) return;
 
-  if (dir === 'LEFT' || dir === 'RIGHT') {
-    for (let r = 0; r < 4; r++) {
-      let row = [...board[r]];
-      if (dir === 'RIGHT') row.reverse();
-      row = slideRow(row);
-      if (dir === 'RIGHT') row.reverse();
-      board[r] = row;
-    }
-  } else {
-    for (let c = 0; c < 4; c++) {
-      let col = [board[0][c], board[1][c], board[2][c], board[3][c]];
-      if (dir === 'DOWN') col.reverse();
-      col = slideRow(col);
-      if (dir === 'DOWN') col.reverse();
-      for (let r = 0; r < 4; r++) board[r][c] = col[r];
-    }
+  const vectors = {
+    UP: { r: -1, c: 0 },
+    DOWN: { r: 1, c: 0 },
+    LEFT: { r: 0, c: -1 },
+    RIGHT: { r: 0, c: 1 }
+  };
+  const vec = vectors[dir];
+  if (!vec) return;
+
+  // Urutkan traversal dari sisi tujuan pergerakan
+  const rows = [0, 1, 2, 3];
+  const cols = [0, 1, 2, 3];
+  if (vec.r === 1) rows.reverse();
+  if (vec.c === 1) cols.reverse();
+
+  const grid = Array.from({ length: 4 }, () => Array(4).fill(null));
+  tiles.forEach(t => {
+    t.mergedFrom = null;
+    grid[t.r][t.c] = t;
+  });
+
+  let moved = false;
+  const ghosts = []; // Ubin sementara untuk animasi meluncur sebelum hilang
+
+  rows.forEach(r => {
+    cols.forEach(c => {
+      const tile = grid[r][c];
+      if (!tile) return;
+
+      let currR = r;
+      let currC = c;
+      let nextR = currR + vec.r;
+      let nextC = currC + vec.c;
+
+      while (nextR >= 0 && nextR < 4 && nextC >= 0 && nextC < 4 && !grid[nextR][nextC]) {
+        currR = nextR;
+        currC = nextC;
+        nextR += vec.r;
+        nextC += vec.c;
+      }
+
+      const target = (nextR >= 0 && nextR < 4 && nextC >= 0 && nextC < 4) ? grid[nextR][nextC] : null;
+
+      if (target && target.val === tile.val && !target.mergedFrom) {
+        // Gabungkan dua ubin
+        grid[r][c] = null;
+        tile.r = nextR;
+        tile.c = nextC;
+        ghosts.push(tile);
+
+        target.val *= 2;
+        target.mergedFrom = true;
+        target.isMerged = true;
+        score += target.val;
+        moved = true;
+      } else if (currR !== r || currC !== c) {
+        // Geser ubin ke sel kosong terjauh
+        grid[r][c] = null;
+        grid[currR][currC] = tile;
+        tile.r = currR;
+        tile.c = currC;
+        moved = true;
+      }
+    });
+  });
+
+  if (!moved) return;
+
+  isAnimating = true;
+  scoreEl.textContent = score;
+  if (ArcadeStorage.setHighScore('2048', score)) {
+    best = score;
+    bestEl.textContent = best;
   }
 
-  if (JSON.stringify(board) !== prev) {
-    addRandomTile();
-    scoreEl.textContent = score;
-    if (ArcadeStorage.setHighScore('2048', score)) {
-      best = score;
-      bestEl.textContent = best;
+  // Tahap 1: Geser seluruh ubin (termasuk ghost) ke posisi tujuan
+  const survivors = [];
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (grid[r][c]) survivors.push(grid[r][c]);
     }
-    render();
+  }
+  tiles = [...survivors, ...ghosts];
+  renderTiles();
+
+  // Tahap 2: Setelah animasi slide selesai (140ms), hapus ghost & munculkan ubin baru
+  setTimeout(() => {
+    tiles = survivors;
+    spawnTile();
+    renderTiles();
+    isAnimating = false;
+
     if (checkGameOver()) {
-      statusTextEl.textContent = 'No More Moves!';
+      statusTextEl.textContent = 'Permainan Selesai!';
       gameOverEl.classList.add('active');
     }
-  }
+  }, 145);
 }
 
 function checkGameOver() {
+  if (tiles.length < 16) return false;
+  const grid = Array.from({ length: 4 }, () => Array(4).fill(0));
+  tiles.forEach(t => (grid[t.r][t.c] = t.val));
+
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
-      if (board[r][c] === 0) return false;
-      if (c < 3 && board[r][c] === board[r][c + 1]) return false;
-      if (r < 3 && board[r][c] === board[r + 1][c]) return false;
+      if (c < 3 && grid[r][c] === grid[r][c + 1]) return false;
+      if (r < 3 && grid[r][c] === grid[r + 1][c]) return false;
     }
   }
   return true;
 }
 
-// Kontrol Keyboard
 window.addEventListener('keydown', (e) => {
   const keys = { ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', ArrowUp: 'UP', ArrowDown: 'DOWN' };
   if (keys[e.key]) {
@@ -119,7 +213,6 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Kontrol Touch Swipe (Mobile)
 let startX = 0, startY = 0;
 const boardArea = document.getElementById('board-area');
 boardArea.addEventListener('touchstart', (e) => {
