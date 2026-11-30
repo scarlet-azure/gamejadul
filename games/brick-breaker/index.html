@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Play Neon Brick Breaker Online Free — Classic Arcade Game | PlayLite Arcade</title>
+  <meta name="description" content="Play Neon Brick Breaker free in your browser. Control the energy paddle, bounce the plasma ball, and clear all glowing brick levels on mobile and desktop." />
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <style>
+    canvas {
+      background: #0b1120;
+      border-radius: 12px;
+      border: 2px solid #334155;
+      max-width: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .game-controls-hint {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../../index.html" class="logo">PlayLite<span>Arcade</span></a>
+      <a href="../../index.html" style="font-size: 0.9rem; color: var(--primary);">&larr; All Games</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Top Banner Ad Slot (Jarak aman dari area interaktif) -->
+    <div class="ad-slot">Advertisement Space (728x90 Leaderboard)</div>
+
+    <section class="game-stage">
+      <h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Neon Brick Breaker</h1>
+      
+      <div class="game-header" style="max-width: 380px;">
+        <div class="score-box">SCORE<span id="score">0</span></div>
+        <div class="score-box">LEVEL<span id="level">1</span></div>
+        <div class="score-box">LIVES<span id="lives">3</span></div>
+        <div class="score-box">BEST<span id="best">0</span></div>
+      </div>
+
+      <canvas id="brickCanvas" width="380" height="480"></canvas>
+      <p class="game-controls-hint">Drag/Move Mouse or Use Left/Right Arrow Keys</p>
+    </section>
+
+    <!-- Bottom Banner Ad Slot -->
+    <div class="ad-slot">Advertisement Space (Responsive Anchor)</div>
+
+    <!-- Konten SEO Terstruktur (Anti Thin Content untuk Google AdSense) -->
+    <article class="seo-content">
+      <h2>About Neon Brick Breaker</h2>
+      <p>Neon Brick Breaker is a modern HTML5 reimagining of the timeless arcade block-breaking genre. Designed for instant browser play without any downloads or plugins, this fast-paced reflex game challenges players to clear multi-layered walls of glowing neon bricks using a kinetic paddle and a high-speed energy orb. Each cleared stage increases the ball speed and introduces tougher brick formations to test your hand-eye coordination.</p>
+
+      <h2>How to Play & Controls</h2>
+      <p>Your objective is to destroy every colored brick on the screen while preventing the ball from falling past your paddle at the bottom of the arena. You start each session with three lives, and clearing an entire grid advances you to the next level with bonus points.</p>
+      <ul>
+        <li><strong>Desktop (Mouse):</strong> Move your cursor horizontally across the game canvas to slide the paddle smoothly, and click to launch the ball.</li>
+        <li><strong>Desktop (Keyboard):</strong> Use the <code>Left Arrow</code> and <code>Right Arrow</code> keys (or <code>A</code> and <code>D</code>) to steer the paddle, and press <code>Spacebar</code> to start.</li>
+        <li><strong>Mobile & Tablet:</strong> Touch and drag your finger anywhere along the screen to position the paddle with precision.</li>
+      </ul>
+
+      <h2>Tips & Strategies for High Scores</h2>
+      <ul>
+        <li><strong>Aim for the Edges:</strong> Hitting the ball with the outer corners of your paddle creates sharper rebound angles, allowing the ball to bounce behind the top rows and clear multiple bricks automatically.</li>
+        <li><strong>Prioritize One Side:</strong> Try carving a narrow tunnel through one side of the brick wall early in the level so the ball can get trapped above the blocks.</li>
+        <li><strong>Stay Centered After Rebounds:</strong> Always return your paddle toward the middle of the arena after each hit so you can reach unexpected deflections on either side.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <p><strong>Are my high scores saved automatically?</strong> Yes, Neon Brick Breaker uses your browser's local storage to keep track of your all-time personal best score on your current device.</p>
+      <p><strong>Can I play this game on iOS and Android?</strong> Yes, the game runs natively in any modern mobile or desktop web browser at 60 frames per second.</p>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 PlayLite Arcade. | <a href="../../index.html">Home</a> | <a href="../../privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script src="../../assets/js/storage.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
